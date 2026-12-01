@@ -1,75 +1,75 @@
 /* ========== 编辑区 ========== */
 
 .editor-main {
-    flex: 1;
-    display: flex;
-    min-height: 0;
-    position: relative;
+	flex: 1;
+	display: flex;
+	min-height: 0;
+	position: relative;
 }
 
 .editor-pane {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    border-right: 1px solid var(--border);
-    background: var(--editor-bg);
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	border-right: 1px solid var(--border);
+	background: var(--editor-bg);
 }
 .editor-pane .pane-header {
-    padding: 8px 16px;
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-secondary);
-    background: #f9fafb;
-    border-bottom: 1px solid var(--border);
-    flex-shrink: 0;
-    user-select: none;
+	padding: 8px 16px;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--text-secondary);
+	background: #f9fafb;
+	border-bottom: 1px solid var(--border);
+	flex-shrink: 0;
+	user-select: none;
 }
 
 .editor-body {
-    flex: 1;
-    display: flex;
-    min-height: 0;
-    background: var(--editor-bg);
-    /* 行号列宽 = textarea 左内边距（镜像行号 span 恰好占据这一列） */
-    --gutter: 60px;
+	flex: 1;
+	display: flex;
+	min-height: 0;
+	background: var(--editor-bg);
+	/* 行号列宽 = textarea 左内边距（镜像行号 span 恰好占据这一列） */
+	--gutter: 60px;
 }
 
 .editor-wrap {
-    flex: 1;
-    position: relative;
-    min-width: 0;
-    overflow: hidden;
+	flex: 1;
+	position: relative;
+	min-width: 0;
+	overflow: hidden;
 }
 
 /* 排版镜像：与 textarea 同宽同字体同内边距，行号可见、源文本透明仅参与排版。
    行号随文本流由引擎定位（换行时自动对齐各源行开头），无需任何测量。 */
 .editor-mirror {
-    position: absolute;
-    top: 0;
-    left: 0;
-    white-space: pre-wrap;
-    overflow-wrap: break-word;
-    pointer-events: none;
-    user-select: none;
+	position: absolute;
+	top: 0;
+	left: 0;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+	pointer-events: none;
+	user-select: none;
 }
 
 /* 行号 span：用负左边距把行号拉回 textarea 的左内边距区（[0, --gutter)），
    使其不遮挡文本；宽度 + 右间距 = --gutter，透明文本因此恰好从
    textarea 的文本起始列（padding-left）开始，折行行为完全一致。 */
 .editor-mirror .ln {
-    display: inline-block;
-    width: calc(var(--gutter) - 16px);
-    margin-left: calc(-1 * var(--gutter));
-    margin-right: 16px;
-    text-align: right;
-    color: #b0b8c4;
+	display: inline-block;
+	width: calc(var(--gutter) - 16px);
+	margin-left: calc(-1 * var(--gutter));
+	margin-right: 16px;
+	text-align: right;
+	color: #b0b8c4;
 }
 
 .editor-mirror .lt {
-    color: transparent;
+	color: transparent;
 }
 
 /* 当前行高亮条：块级元素（几何确定），位于镜像之上、textarea 之下。
@@ -77,32 +77,32 @@
    设置——与行号同源，行号正确则高亮必然正确；left/right 撑满整行宽，
    天然覆盖行号列。 */
 .line-highlight {
-    position: absolute;
-    left: 0;
-    right: 0;
-    display: none;
-    background: rgba(45, 122, 255, 0.07);
-    pointer-events: none;
+	position: absolute;
+	left: 0;
+	right: 0;
+	display: none;
+	background: rgba(45, 122, 255, 0.07);
+	pointer-events: none;
 }
 
 .editor-pane textarea {
-    position: relative;      /* 保证绘制在镜像层之上 */
-    width: 100%;
-    height: 100%;
-    border: none;
-    outline: none;
-    resize: none;
-    padding: 20px 20px 20px var(--gutter);
-    font-family: var(--font-mono);
-    font-size: 14px;
-    line-height: 1.7;
-    color: var(--text);
-    background: transparent; /* 透明背景，让镜像行号透出 */
-    tab-size: 2;
-    -moz-tab-size: 2;
-    min-height: 0;
+	position: relative;      /* 保证绘制在镜像层之上 */
+	width: 100%;
+	height: 100%;
+	border: none;
+	outline: none;
+	resize: none;
+	padding: 20px 20px 20px var(--gutter);
+	font-family: var(--font-mono);
+	font-size: 14px;
+	line-height: 1.7;
+	color: var(--text);
+	background: transparent; /* 透明背景，让镜像行号透出 */
+	tab-size: 2;
+	-moz-tab-size: 2;
+	min-height: 0;
 }
 
 .editor-pane textarea::placeholder {
-    color: #c0c7cf;
+	color: #c0c7cf;
 }
